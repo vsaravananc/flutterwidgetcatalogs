@@ -1,4 +1,4 @@
-import 'package:flutter_catelog/pages/welocome.dart';
+import 'package:flutter_catelog/constants/router/router.dart';
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_router/jaspr_router.dart';
@@ -19,18 +19,7 @@ class AppState extends State<App> {
       classes: 'main',
       [
         Router(
-          routes: [
-            ShellRoute(
-              builder: (context, state, child) => .fragment([
-                // const Header(),
-                child,
-              ]),
-              routes: [
-                Route(path: '/', title: 'Home', builder: (context, state) => const WelocomeScreen()),
-                // Route(path: '/about', title: 'About', builder: (context, state) => const About()),
-              ],
-            ),
-          ],
+          routes: CRouter.routes
         ),
       ],
     );

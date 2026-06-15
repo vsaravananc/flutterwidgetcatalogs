@@ -1,4 +1,3 @@
-import 'package:flutter_catelog/constants/theme/fontfamily.dart';
 import 'package:flutter_catelog/constants/theme/rawcss.dart';
 import 'package:flutter_catelog/constants/theme/webcolor.dart';
 import 'package:jaspr/dom.dart';
@@ -31,4 +30,9 @@ List<StyleRule> get styles => [
     justifyContent: .center,
     alignItems: .center,
   ),
+
+  css('.max1100').styles(
+    maxWidth: 1100.px,
+    margin: .symmetric(horizontal: .auto),
+  )
 ];

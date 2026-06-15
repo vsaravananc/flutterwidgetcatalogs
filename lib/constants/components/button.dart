@@ -3,13 +3,14 @@ import 'package:flutter_catelog/constants/theme/fontfamily.dart';
 import 'package:flutter_catelog/constants/theme/webcolor.dart';
 
 class CButtonComponent extends StatelessComponent {
-  const CButtonComponent({super.key});
+  final void Function() onclick;
+  const CButtonComponent({super.key, required this.onclick});
 
   @override
   Component build(BuildContext context) {
     return button(classes: "custom_button", events: {
       'click':(_){
-        print("onActive");
+          onclick();
       }
     }, [
       .text("Get Started"),
@@ -54,7 +55,13 @@ class CButtonComponent extends StatelessComponent {
     ),
 
     css('.custom_button:active').styles(
-      shadow: BoxShadow(offsetX: 2.px, offsetY: 2.px, color: CWebColor.secondaryTextColor, blur: 4.px),
+      shadow: BoxShadow(
+        offsetX: 2.px,
+        offsetY: 2.px,
+        color: CWebColor.secondaryTextColor,
+        blur: 4.px,
+        spread: 1.px,
+      ),
       cursor: .pointer,
       color: CWebColor.darkTextColor,
       fontWeight: .w600,

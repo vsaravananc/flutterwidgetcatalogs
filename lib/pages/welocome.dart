@@ -1,10 +1,12 @@
 import 'package:flutter_catelog/constants/components/button.dart';
 import 'package:flutter_catelog/constants/data/welcome_data.dart';
+import 'package:flutter_catelog/constants/router/router.dart';
 import 'package:flutter_catelog/constants/theme/fontsize.dart';
 import 'package:flutter_catelog/constants/theme/images.dart';
 import 'package:flutter_catelog/constants/theme/rawcss.dart';
 import 'package:flutter_catelog/constants/theme/webcolor.dart';
 import 'package:flutter_catelog/barel.dart';
+import 'package:jaspr_router/jaspr_router.dart';
 
 class WelocomeScreen extends StatelessComponent {
   const WelocomeScreen({super.key});
@@ -64,7 +66,13 @@ class WelocomeScreen extends StatelessComponent {
             ],
           ),
         
-          CButtonComponent()
+          div(classes: "welcome_button", [
+            CButtonComponent(
+              onclick: () {
+                context.push(CRouter.manualPath);
+              },
+            ),
+          ])
         ],
       ),
     ]);
@@ -77,7 +85,7 @@ class WelocomeScreen extends StatelessComponent {
       display: .flex,
       width: 100.percent,
       justifyContent: .center,
-      gap: Gap.row(25.px),
+      gap: Gap.row(20.px),
       backgroundImage: ImageStyle.url(CWebImages.boxBackgroundImage),
       backgroundRepeat: .repeat,
       backgroundSize: BackgroundSize.sides(300.px, 300.px),
@@ -88,6 +96,8 @@ class WelocomeScreen extends StatelessComponent {
        gap: Gap.row(25.px),
     )
   
+    ,
+    css('.welcome_button').styles(margin: .only(top: 25.px))
   ];
 
 }

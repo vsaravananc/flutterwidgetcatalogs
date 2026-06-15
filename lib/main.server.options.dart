@@ -6,7 +6,9 @@
 
 import 'package:jaspr/server.dart';
 import 'package:flutter_catelog/constants/components/button.dart' as _button;
+import 'package:flutter_catelog/constants/components/nav.dart' as _nav;
 import 'package:flutter_catelog/constants/theme/theme.dart' as _theme;
+import 'package:flutter_catelog/pages/levels/beginner.dart' as _beginner;
 import 'package:flutter_catelog/pages/welocome.dart' as _welocome;
 import 'package:flutter_catelog/app.dart' as _app;
 
@@ -33,6 +35,8 @@ ServerOptions get defaultServerOptions => ServerOptions(
     ..._theme.styles,
     ..._app.AppState.styles,
     ..._button.CButtonComponent.styles,
+    ..._nav.CNavComponent.styles,
     ..._welocome.WelocomeScreen.styles,
+    ..._beginner.BeginnerComponent.styles,
   ],
 );
