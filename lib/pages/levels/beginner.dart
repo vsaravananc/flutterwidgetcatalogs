@@ -1,9 +1,13 @@
 import 'package:flutter_catelog/barel.dart';
+import 'package:flutter_catelog/constants/data/levels_data/base.dart';
 import 'package:flutter_catelog/constants/theme/fontfamily.dart';
 import 'package:flutter_catelog/constants/theme/webcolor.dart';
+import 'package:flutter_catelog/pages/levels/card.dart';
 
-class BeginnerComponent extends StatelessComponent {
-  const BeginnerComponent({super.key});
+
+class BaseOfSplitJournyComponent extends StatelessComponent {
+  final LeveBase base;
+  const BaseOfSplitJournyComponent({super.key, required this.base});
 
   @override
   Component build(BuildContext context) {
@@ -17,19 +21,23 @@ class BeginnerComponent extends StatelessComponent {
               classes: 'title_holder',
               [
                 .text(
-                  "Basic Widgets",
+                  base.title,
                 ),
               ],
             ),
+            if (base.listOfWidgets.length > 6)
+              i(
+                classes: 'icon-arrow-right',
+                styles: Styles(fontSize: 1.em),
+                [],
+              ),
           ],
         ),
 
         div(classes: 'lesson_holder_area', [
-          div([.text('1')]),
-          div([.text('2')]),
-          div([.text('3')]),
-          div([.text('4')]),
-        ]),
+          
+            for (WidgetInfo widgetInfo in base.listOfWidgets) ManualCard(info: widgetInfo)],
+        ),
       ],
     );
   }
@@ -64,12 +72,6 @@ class BeginnerComponent extends StatelessComponent {
       ),
       gap: Gap.all(15.px),
     ),
-    css(".lesson_holder_area div").styles(
-     display: .flex,
-     height: 23.em,
-     padding: .all(8.px),
-     justifyContent: .center,
-     alignItems: .center
-    )
+   
   ];
 }

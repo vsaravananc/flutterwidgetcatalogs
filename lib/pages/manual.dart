@@ -1,6 +1,6 @@
 import 'package:flutter_catelog/barel.dart';
+import 'package:flutter_catelog/constants/data/levels_data/beginner_data.dart';
 import 'package:flutter_catelog/pages/levels/beginner.dart';
-import 'package:flutter_catelog/pages/levels/intermidate.dart';
 
 class ManualComponent extends StatelessComponent {
   const ManualComponent({super.key});
@@ -8,8 +8,12 @@ class ManualComponent extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     return div([
-      BeginnerComponent(),
-      IntermidateComponent(),
+      BaseOfSplitJournyComponent(
+        base: beginnerData,
+      ),
+      BaseOfSplitJournyComponent(
+        base: beginnerData,
+      ),
     ]);
   }
 }
